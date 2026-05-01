@@ -1,0 +1,28 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": [
+        "config:recommended",
+        ":dependencyDashboard"
+    ],
+    "assignees": [
+        "cosmadora"
+    ],
+    "packageRules": [
+        {
+            "matchUpdateTypes": ["minor", "patch"],
+            "matchCurrentVersion": "!/^0/",
+            "automerge": true,
+            "automergeType": "branch"
+        },
+        {
+            "matchDatasources": [
+                "go"
+            ],
+            "matchPackageNames": [
+                "gopkg.in/yaml.v3"
+            ],
+            "replacementName": "github.com/goccy/go-yaml",
+            "replacementVersion": "1"
+        }
+    ]
+}
